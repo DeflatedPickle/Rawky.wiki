@@ -1,6 +1,8 @@
 - [[Home]]
-- [[Custom Plugin]]
+- Basic
+	- [[Custom Plugin]]
 	- [[Custom Menu Item]]
 	- [[Plugin Utilities]]
+	- [[Plugin Interfacing]]
 - Advanced
 	- [[Custom Launcher]]
