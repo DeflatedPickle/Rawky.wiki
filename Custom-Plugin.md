@@ -6,12 +6,18 @@ Values that have been mentioned before will be cut to `...` to save line count.
 
 ### Table of Contents
 - [Creating A Plugin](#creating-a-plugin)
-	- [Plugin Types](#plugin-types)
+	- Plugin Types
 		- [Component Plugin](#component-plugin)
+			- [Example](https://github.com/DeflatedPickle/Rawky/tree/rewrite/pixelgrid/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid)
+		- [Dialog Plugin](#dialog-plugin)
+			- [Example](https://github.com/DeflatedPickle/Rawky/tree/rewrite/pluginmanager/src/main/kotlin/com/deflatedpickle/rawky/pluginmanager)
+		- [API Plugin](#api-plugin)
+			- [Example](https://github.com/DeflatedPickle/Rawky/tree/rewrite/discordrpc/src/main/kotlin/com/deflatedpickle/rawky/discordrpc)
 	- [Plugin Events](#plugin-events)
 		- [Custom Event](#custom-event)
 	- [Plugin Settings](#plugin-settings)
-	- [Dependencies](#dependencies)
+	- [Annotation Breakdown](#annotation-breakdown)
+		- [Dependencies](#dependencies)
 
 # Creating A Plugin
 To create a plugin, all you need to do is create an `object` *(it has to be a singleton!)* and annotate it with `@Plugin`. All singletons with this annotation are found and loaded by a/the launcher.
@@ -28,11 +34,6 @@ object MyPlugin
 After giving necessary arguments to the annotation (there are default arguments!), it's ready to be used.
 
 But it currently doesn't do anything. We need to define what this kind of plugin is and what it uses.
-
-## Plugin Types
-- [Component Plugin](#component-plugin)
-- Dialog Plugin
-- API Plugin
 
 ## Plugin Events
 The main way to invoke code in Rawky plugins is to use events. Core events are triggered by a/the launcher. There are a number of these provided with the Rawky core, however, you can create your own.
@@ -176,3 +177,27 @@ import com.deflatedpickle.rawky.api.plugin.Plugin
 object MyPlugin
 ```
 Once run, this component will now be added to the docking grid. You're free to do use the panel however you want; add buttons to it, override it's `paintComponent` method, whatever.
+
+## Dialog Plugin
+Making a dialog plugin is a bit easier than a component plugin.
+
+First, we need to set the `@Plugin` type.
+```kotlin
+import com.deflatedpickle.rawky.api.plugin.Plugin
+
+@Plugin(
+    ...
+    type = PluginType.DIALOG
+)
+...
+```
+
+Second, we need to make our dialog. Rawky uses [Oxbow](https://github.com/eugener/oxbow/wiki/Task-Dialog) dialogs for ease.
+```kotlin
+object MyDialog : TaskDialog(Window, "My Dialog")
+```
+
+We can then open our dialog whenever we want. Though it's a good idea to add [[Custom Menu Item]] for it.
+
+## API Plugin
+An API plugin is very arbitrary in how it works, it's up to you. Usually, they'll contain a util `object` to access some pre-made data structure or custom types.
