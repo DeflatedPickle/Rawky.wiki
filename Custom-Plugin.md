@@ -4,6 +4,15 @@ Plugins are placed in the `/plugins` folder beside the Rawky JAR. They're then l
 
 Values that have been mentioned before will be cut to `...` to save line count.
 
+### Table of Contents
+- [Creating A Plugin](#creating-a-plugin)
+	- [Plugin Types](#plugin-types)
+		- [Component Plugin](#component-plugin)
+	- [Plugin Events](#plugin-events)
+		- [Custom Event](#custom-event)
+	- [Plugin Settings](#plugin-settings)
+	- [Dependencies](#dependencies)
+
 # Creating A Plugin
 To create a plugin, all you need to do is create an `object` *(it has to be a singleton!)* and annotate it with `@Plugin`. All singletons with this annotation are found and loaded by a/the launcher.
 ```kotlin
@@ -20,7 +29,7 @@ After giving necessary arguments to the annotation (there are default arguments!
 
 But it currently doesn't do anything. We need to define what this kind of plugin is and what it uses.
 
-## Plugin Type
+## Plugin Types
 - [Component Plugin](#component-plugin)
 - Dialog Plugin
 - API Plugin
@@ -166,4 +175,4 @@ import com.deflatedpickle.rawky.api.plugin.Plugin
 )
 object MyPlugin
 ```
-Once run, this component will now be added to the docking grid.
+Once run, this component will now be added to the docking grid. You're free to do use the panel however you want; add buttons to it, override it's `paintComponent` method, whatever.
