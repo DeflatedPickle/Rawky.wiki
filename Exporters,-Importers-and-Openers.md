@@ -5,7 +5,7 @@ These are how we get things outside the program. They take the current document 
 ### Examples
 - [ImageIO](https://github.com/DeflatedPickle/Rawky/blob/1994dc361b9ae7724c879985932690f523582def/pixelgrid/impex/image/imageio/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/image/imageio/ImageIOPlugin.kt#L42-L58) (png, tiff)
 - [Ascii](https://github.com/DeflatedPickle/Rawky/blob/1994dc361b9ae7724c879985932690f523582def/pixelgrid/impex/text/ascii/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/text/ascii/AsciiPlugin.kt#L38-L69) (txt)
-- [Rawr](https://github.com/DeflatedPickle/Rawky/blob/1994dc361b9ae7724c879985932690f523582def/pixelgrid/impex/text/rawr/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/text/rawr/RawrPlugin.kt#L43-L54) (rawr)
+- [Rawr](https://github.com/DeflatedPickle/Rawky/blob/b75976416a08790e4bd42eeb5e6c8ea1e5b04fb4/pixelgrid/impex/text/rawr/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/text/rawr/RawrPlugin.kt#L46-L68) (rawr, rawrxd)
 ### Break Down
 First, we'll need a plugin to work with. If you already have one, keep going. If not, [define a plugin](https://github.com/DeflatedPickle/Rawky/wiki/Custom-Plugin). After we have one, we'll either need to implement the [Exporter](https://github.com/DeflatedPickle/Rawky/blob/1994dc361b9ae7724c879985932690f523582def/core/src/main/kotlin/com/deflatedpickle/rawky/api/impex/Exporter.kt) interface on our plugin object or create a secondary object that implements it
 ```kotlin
@@ -49,10 +49,10 @@ object MyExporter : Exporter {
 # Importers
 Importers, unlike Openers, are how we can introduce a file into the currently open document. Either as a new layer or onto the current one. Either into a new frame or on to the current one
 ### Examples
-- [ImageIO](https://github.com/DeflatedPickle/Rawky/blob/1994dc361b9ae7724c879985932690f523582def/pixelgrid/impex/image/imageio/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/image/imageio/ImageIOPlugin.kt#L60-L81)
+- [ImageIO](https://github.com/DeflatedPickle/Rawky/blob/1994dc361b9ae7724c879985932690f523582def/pixelgrid/impex/image/imageio/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/image/imageio/ImageIOPlugin.kt#L60-L81) (png, tiff)
 
 # Openers
 These are how we can open files into a new document, wiping previous unsaved content 
 ### Examples
-- [ImageIO](https://github.com/DeflatedPickle/Rawky/blob/1994dc361b9ae7724c879985932690f523582def/pixelgrid/impex/image/imageio/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/image/imageio/ImageIOPlugin.kt#L83-L100)
-- [Rawr](https://github.com/DeflatedPickle/Rawky/blob/1994dc361b9ae7724c879985932690f523582def/pixelgrid/impex/text/rawr/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/text/rawr/RawrPlugin.kt#L57)
+- [ImageIO](https://github.com/DeflatedPickle/Rawky/blob/1994dc361b9ae7724c879985932690f523582def/pixelgrid/impex/image/imageio/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/image/imageio/ImageIOPlugin.kt#L83-L100) (png, tiff)
+- [Rawr](https://github.com/DeflatedPickle/Rawky/blob/b75976416a08790e4bd42eeb5e6c8ea1e5b04fb4/pixelgrid/impex/text/rawr/src/main/kotlin/com/deflatedpickle/rawky/pixelgrid/export/text/rawr/RawrPlugin.kt#L71-L75) (rawr, rawrxd)
