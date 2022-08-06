@@ -1,4 +1,12 @@
 - [[Home]]
+- APIs
+    - [[Exporters, Importers and Openers]]
+        - [[Ascii Pallets]]
+    - [[Pixel Grid Modes]]
+    - [[Painting Tools]]
+        - [[Bucket Fills]]
+        - [[Shapes]]
+    - [[Server Encodings]]
 - Basic
 	- [[Custom Plugin]]
 	- [[Custom Menu Item]]
