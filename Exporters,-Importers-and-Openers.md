@@ -19,11 +19,24 @@ object MyExporter : Exporter {
     override val name = "MyExporter"
 }
 ```
+We'll also need to define the file types that our exporter will be registered to handle
+```kotlin
+@Plugin(...)
+object MyExporter : Exporter {
+    override val name = "MyExporter"
+    override val extensions = mapOf(
+        "MyFormat" to listOf("pyt", "abc")
+    )
+}
+```
 Next, we need to register our exporter to the exporter registry so that it'll be picked up by the program
 ```kotlin
 @Plugin(...)
 object MyExporter : Exporter {
     override val name = "MyExporter"
+    override val extensions = mapOf(
+        "MyFormat" to listOf("pyt", "abc")
+    )
 
     init {
         Exporter.registry[name] = this
@@ -35,6 +48,9 @@ Now we'll need to get to the actual exporting of the document. We implement the 
 @Plugin(...)
 object MyExporter : Exporter {
     override val name = "MyExporter"
+    override val extensions = mapOf(
+        "MyFormat" to listOf("pyt", "abc")
+    )
 
     init {
         Exporter.registry[name] = this
