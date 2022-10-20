@@ -12,3 +12,31 @@ To aid in mild masking of this password, not all passwords are encoded the same.
 - [Ascii85](https://github.com/DeflatedPickle/Rawky/blob/rewrite/server/encoding/ascii85/src/main/kotlin/com/deflatedpickle/rawky/server/encoding/ascii85/Ascii85Plugin.kt)
 - [Base91](https://github.com/DeflatedPickle/Rawky/blob/rewrite/server/encoding/base91/src/main/kotlin/com/deflatedpickle/rawky/server/encoding/base91/Base91Plugin.kt)
 
+### Break Down
+First, we'll need a plugin to work with. If you already have one, keep going. If not, [define a plugin](https://github.com/DeflatedPickle/Rawky/wiki/Custom-Plugin). After we have one, we'll either need to extend the [Encoder](https://github.com/DeflatedPickle/Rawky/blob/094710ec0e10964401cc962ebc77d5de1c919048/server/src/main/kotlin/com/deflatedpickle/rawky/server/backend/api/Encoder.kt) class with our plugin object or create a secondary object that implements it
+```kotlin
+@Plugin(...)
+object MyEncoder : Encoder("MyEncoder")
+```
+Now we need to register our encoder to the encoder registry so that it'll be picked up by the program
+```kotlin
+@Plugin(...)
+object MyEncoder : Encoder("MyEncoder") {
+    init {
+        Encoder.registry[name] = this
+    }
+}
+```
+We then need to override the `encode` and `decode` methods of the Encoder class to use the functions of the encoding library we're implementing
+```kotlin
+@Plugin(...)
+object MyEncoder : Encoder("MyEncoder") {
+    override fun encode(text: ByteArray): String = Library.encode(text)
+    override fun decode(text: String): ByteArray = Library.decode(text)
+
+    init {
+        Encoder.registry[name] = this
+    }
+}
+```
+After doing this, the encoder will now show as an option and can be used by those who have the your plugin
