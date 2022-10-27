@@ -1,7 +1,7 @@
 Rawky comes with support for a few kinds of colour palettes. These are files that contain colour codes that can be shared around and used by others
 
 ## File API
-Files can be place in the users `/palette` folder or for devs can be extracted out to it on launch using the following code
+Files can be place in the users `/palette` folder or for devs can be extracted out to it on launch using the following code in your plugin
 ```kotlin
 FileUtils.copyResourcesRecursively(
     MyPlugin::class.java.getResource("/palette"),
