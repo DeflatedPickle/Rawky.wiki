@@ -1,4 +1,8 @@
 - [[Home]]
+- User
+    - [[Palettes]]
+    - [[Templates]]
+    - [[Guides]]
 - APIs
     - [[Exporters, Importers and Openers]]
         - [[Ascii Pallets]]
