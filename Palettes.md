@@ -1,6 +1,13 @@
 Rawky comes with support for a few kinds of colour palettes. These are files that contain colour codes that can be shared around and used by others
 
 ## File API
+Files can be place in the users `/palette` folder or for devs can be extracted out to it on launch using the following code
+```kotlin
+FileUtils.copyResourcesRecursively(
+    JsonColourPalettePlugin::class.java.getResource("/palette"),
+    ColourPalettePlugin.folder
+)
+```
 ### JSON
 Palettes can be written in different forms of JSON, with the colour either being hex (`#ffffff`), RGB (`rgb(255, 255, 255)`) and/or HSB (`hsb(0, 0, 100)`)
 #### List
