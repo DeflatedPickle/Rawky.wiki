@@ -4,7 +4,7 @@ Rawky comes with support for a few kinds of colour palettes. These are files tha
 Files can be place in the users `/palette` folder or for devs can be extracted out to it on launch using the following code
 ```kotlin
 FileUtils.copyResourcesRecursively(
-    JsonColourPalettePlugin::class.java.getResource("/palette"),
+    MyPlugin::class.java.getResource("/palette"),
     ColourPalettePlugin.folder
 )
 ```
