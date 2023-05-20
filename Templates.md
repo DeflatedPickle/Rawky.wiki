@@ -15,7 +15,7 @@ Templates are written in JSON, where just the name, width, height and guide file
   "name": "template",
   "width": 1920,
   "height": 1080,
-  "guides": ["template"]
+  "guides": ["guide"]
 }
 ```
 ## Code API
