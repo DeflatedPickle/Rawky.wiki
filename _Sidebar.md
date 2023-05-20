@@ -11,6 +11,7 @@
         - [[Bucket Fills]]
         - [[Shapes]]
     - [[Server Encodings]]
+    - [[Cell and CellProvider]]
 - Basic
 	- [[Custom Plugin]]
 	- [[Custom Menu Item]]
