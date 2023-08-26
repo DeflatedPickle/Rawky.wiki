@@ -1,8 +1,11 @@
 - [[Home]]
 - User
-    - [[Palettes]]
-    - [[Templates]]
-    - [[Guides]]
+    - Usage
+        - [[Creating Files]]
+    - Technical
+        - [[Palettes]]
+        - [[Templates]]
+        - [[Guides]]
 - APIs
     - [[Exporters, Importers and Openers]]
         - [[Ascii Pallets]]
